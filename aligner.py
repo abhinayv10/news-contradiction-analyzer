@@ -14,7 +14,21 @@ from llm_client import embed_texts
 
 
 def _claim_repr(c: dict[str, Any]) -> str:
-    """Single string for fuzzy matching (entity + type + value + context)."""
+    """
+    Single string for fuzzy matching.
+
+    For metric claims we anchor on entity + subject + value (what is measured)
+    rather than the full sentence, so two reports of the *same* metric align even
+    when their surrounding prose differs — and two *different* metrics that share
+    boilerplate ("...revenue ... in the quarter") do not falsely align.
+    """
+    if c.get("claim_type") == "metric":
+        parts = [
+            c.get("entity", ""),
+            c.get("subject", ""),
+            c.get("value", ""),
+        ]
+        return " | ".join(str(p) for p in parts if str(p).strip())
     parts = [
         c.get("entity", ""),
         c.get("claim_type", ""),

@@ -143,21 +143,17 @@ Steps:
 ## Project Structure
 
 ```text
-app.py
-ingestion/
-  scraper.py
-  pdf_parser.py
-extraction/
-  claim_extractor.py
-alignment/
-  matcher.py
-detection/
-  numeric_parser.py
-  rule_engine.py
-  llm_fallback.py
-exports/
-  pdf_generator.py
-utils/
+app.py              # Streamlit dashboard (entry point)
+ingestion.py        # URL (newspaper3k) + PDF (pdfplumber/PyMuPDF) text extraction
+claim_extractor.py  # LLM + heuristic structured claim extraction
+aligner.py          # rapidfuzz (+ optional embedding) claim alignment
+classifier.py       # hybrid rule-based / LLM contradiction classification
+scoring.py          # aggregate metrics and alignment score
+report.py           # reportlab PDF export
+diff_utils.py       # difflib value-diff helpers for the UI
+llm_client.py       # OpenAI-compatible chat/embedding client with disk cache
+prompts.py          # LLM prompt templates
+config.py           # environment-driven configuration
 requirements.txt
 ```
 

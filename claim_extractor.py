@@ -44,7 +44,7 @@ def _chunk_text(text: str, max_chars: int) -> list[str]:
 
 
 def _normalize_claim(c: dict[str, Any]) -> dict[str, Any]:
-    keys = ("entity", "claim_type", "value", "date", "context", "source_quote")
+    keys = ("entity", "claim_type", "value", "date", "context", "source_quote", "subject")
     out: dict[str, Any] = {}
     for k in keys:
         v = c.get(k, "")
@@ -55,12 +55,16 @@ def _normalize_claim(c: dict[str, Any]) -> dict[str, Any]:
 
 
 def _signature(claim: dict[str, Any]) -> str:
+    # Lead with the distinguishing fields (subject/value/date) so two distinct
+    # claims that share a sentence are not collapsed by shared context text.
     return "|".join(
         [
             claim.get("entity", "").lower(),
             claim.get("claim_type", ""),
+            (claim.get("subject", "") or "").lower(),
             claim.get("value", "").lower(),
-            claim.get("context", "").lower()[:200],
+            (claim.get("date", "") or "").lower(),
+            claim.get("context", "").lower()[:80],
         ]
     )
 
@@ -87,7 +91,10 @@ def _split_sentences(text: str) -> list[str]:
     text = text.strip()
     if not text:
         return []
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    # Split after sentence-final punctuation, including when a closing quote
+    # follows it (e.g. `results." Earnings ...`) so an adjacent quote and a
+    # following numeric sentence are not fused into one claim.
+    return [s.strip() for s in re.split(r'(?<=[.!?])["”’\']?\s+', text) if s.strip()]
 
 
 _PERCENT_RANGE_RE = re.compile(
@@ -108,24 +115,105 @@ _ISO_DATE_RE = re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b")
 _YEAR_RE = re.compile(r"\b(20\d{2}|19\d{2})\b")
 
 
+# Words that start a sentence but are not entities (avoid false proper-noun hits).
+_ENTITY_STOPWORDS = frozenset(
+    {
+        "the",
+        "a",
+        "an",
+        "this",
+        "that",
+        "these",
+        "those",
+        "it",
+        "its",
+        "he",
+        "she",
+        "they",
+        "we",
+        "in",
+        "on",
+        "at",
+        "for",
+        "meanwhile",
+        "however",
+        "analysts",
+        "shares",
+        "revenue",
+        "earnings",
+    }
+)
+
+
 def _guess_entity(sentence: str) -> str:
+    """Extract the subject entity (company/person/org) via generic proper-noun heuristics."""
     s = sentence.strip()
     if not s:
         return ""
-    # Small set of common demo entities.
-    if re.search(r"\bTim Cook\b", s, flags=re.I):
-        return "Tim Cook"
-    if re.search(r"\bApple\b", s, flags=re.I):
-        return "Apple"
 
-    # Generic fallback: try "Company Inc"/"Company Corp" patterns.
+    # Prefer an explicit org suffix (e.g. "Foo Bar Inc.").
     m = re.search(
-        r"\b([A-Z][A-Za-z0-9&.-]+(?:\s+[A-Z][A-Za-z0-9&.-]+)*)\s+(Inc\.|Corporation|Corp\.|Ltd\.|Limited|AG|SA)\b",
+        r"\b([A-Z][A-Za-z0-9&.-]+(?:\s+[A-Z][A-Za-z0-9&.-]+)*)\s+(Inc\.|Corporation|Corp\.|Ltd\.|Limited|PLC|AG|SA|NV|Co\.)\b",
         s,
     )
     if m:
         return m.group(1).strip()
+
+    # Otherwise take the first capitalized proper-noun run (skipping a leading
+    # sentence-initial common word), which is usually the reporting subject.
+    for pos, tok in enumerate(re.finditer(r"\b([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,2})\b", s)):
+        run = tok.group(1).strip()
+        first = run.split()[0]
+        # Skip a sentence-initial word that is only capitalized because it starts
+        # the sentence (single, lowercase-if-midsentence common words).
+        if pos == 0 and tok.start() == 0 and first.lower() in _ENTITY_STOPWORDS:
+            continue
+        return run
     return ""
+
+
+# Connective/verb tokens that separate a metric from the noun phrase it measures.
+_SUBJECT_BREAK = frozenset(
+    {
+        "of", "at", "to", "was", "were", "is", "are", "be", "by", "up", "down",
+        "the", "a", "an", "for", "its", "and", "said", "in", "on", "with",
+        "rose", "grew", "increased", "decreased", "reached", "hit", "came",
+        "posted", "reported", "guided", "expects", "expected", "totaled",
+        "totalled", "stood", "climbed", "fell", "dropped", "jumped", "declined",
+        "raised", "cut", "than", "about", "around", "roughly", "approximately",
+    }
+)
+
+
+def _metric_subject(sentence: str, metric_expr: str) -> str:
+    """
+    Return the noun phrase a metric describes (e.g. "revenue", "Azure revenue",
+    "earnings per share"). Anchors alignment on *what* is measured rather than on
+    surrounding sentence boilerplate.
+    """
+    s = sentence or ""
+    if not metric_expr:
+        return ""
+    idx = s.find(metric_expr)
+    if idx < 0:
+        num = re.search(r"\d", metric_expr)
+        if num:
+            idx = s.find(metric_expr[num.start():])
+    if idx < 0:
+        return ""
+    # Limit to the clause containing the metric so we don't reach across commas.
+    clause = re.split(r"[,;:]", s[:idx])[-1]
+    words = re.findall(r"[A-Za-z][A-Za-z&/-]*", clause)
+    kept: list[str] = []
+    for w in reversed(words):
+        if w.lower() in _SUBJECT_BREAK:
+            if kept:
+                break
+            continue
+        kept.append(w)
+        if len(kept) >= 3:
+            break
+    return " ".join(reversed(kept)).strip()
 
 
 def _extract_metric_expressions_from_source(source: str) -> list[str]:
@@ -136,14 +224,19 @@ def _extract_metric_expressions_from_source(source: str) -> list[str]:
     s = source or ""
     exprs: list[str] = []
 
-    # Percent ranges (e.g. 13-16%).
+    # Percent ranges (e.g. 13-16%). Track their character spans so the single
+    # percent pass below does not re-capture the range's upper bound (e.g. "16%").
+    range_spans: list[tuple[int, int]] = []
     for m in _PERCENT_RANGE_RE.finditer(s):
+        range_spans.append(m.span())
         v = m.group(0).strip()
         if v and v not in exprs:
             exprs.append(v)
 
-    # Single percent.
+    # Single percent (skip matches that fall inside an already-captured range).
     for m in _PERCENT_RE.finditer(s):
+        if any(start <= m.start() < end for start, end in range_spans):
+            continue
         v = m.group(0).strip()
         if v and v not in exprs:
             exprs.append(v)
@@ -214,6 +307,10 @@ def _repair_claim_values_using_source(claim: dict[str, Any]) -> dict[str, Any]:
                 if chosen:
                     break
             c["value"] = chosen or exprs[0]
+        # Anchor the metric on the noun phrase it measures (helps alignment).
+        if not str(c.get("subject") or "").strip():
+            anchor = c.get("source_quote") or c.get("context") or ""
+            c["subject"] = _metric_subject(anchor, str(c.get("value") or ""))
     if c.get("claim_type") == "date":
         src = c.get("source_quote") or c.get("context") or c.get("date") or ""
         fixed = _extract_date_value_from_source(src)
@@ -247,6 +344,7 @@ def _extract_claims_heuristic(article_text: str) -> list[dict[str, Any]]:
                         "entity": entity,
                         "claim_type": "metric",
                         "value": mv,
+                        "subject": _metric_subject(sent, mv),
                         "date": "",
                         "context": sent,
                         "source_quote": sent,
