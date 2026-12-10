@@ -1,0 +1,10 @@
+{
+ "source": "synthetic",
+ "event": "affle-perion-deal",
+ "source_side": "a",
+ "source_url": "https://www.prnewswire.com/il/news-releases/affle-to-acquire-perion-to-scale-its-cpcu-business-across-developed-markets-302925764.html",
+ "seed": 0,
+ "max_edits": 30,
+ "pair_id": "affle-perion-deal--a",
+ "saved": "2026-12-10T12:16:39"
+}

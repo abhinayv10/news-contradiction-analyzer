@@ -1,0 +1,10 @@
+{
+ "source": "synthetic",
+ "event": "affle-perion-deal",
+ "source_side": "b",
+ "source_url": "https://www.adweek.com/dealroom/perion-exits-nasdaq-in-420m-sale-to-indias-affle-as-open-web-squeeze-continues/",
+ "seed": 0,
+ "max_edits": 30,
+ "pair_id": "affle-perion-deal--b",
+ "saved": "2026-12-10T12:16:39"
+}

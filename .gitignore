@@ -10,3 +10,5 @@ venv/
 labels/articles/*/a.txt
 labels/articles/*/b.txt
 .pytest_cache/
+labels/synthetic/articles/*/a.txt
+labels/synthetic/articles/*/b.txt

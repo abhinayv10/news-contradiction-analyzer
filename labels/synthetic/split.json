@@ -1,0 +1,32 @@
+{
+ "seed": 0,
+ "test_fraction": 0.4,
+ "created": "2026-12-10T12:16:39",
+ "test": [
+  "marvell-lumentum-deal--a",
+  "marvell-lumentum-deal--b",
+  "rbi-mpc-oct-2026--a",
+  "rbi-mpc-oct-2026--b"
+ ],
+ "dev": [
+  "affle-perion-deal--a",
+  "affle-perion-deal--b",
+  "infosys-q2-fy27-results--a",
+  "infosys-q2-fy27-results--b",
+  "nvidia-q3-fy27-results--a",
+  "nvidia-q3-fy27-results--b",
+  "upwork-restructuring-nov-2026--a",
+  "upwork-restructuring-nov-2026--b"
+ ],
+ "unit": "event",
+ "dev_events": [
+  "affle-perion-deal",
+  "infosys-q2-fy27-results",
+  "nvidia-q3-fy27-results",
+  "upwork-restructuring-nov-2026"
+ ],
+ "test_events": [
+  "marvell-lumentum-deal",
+  "rbi-mpc-oct-2026"
+ ]
+}

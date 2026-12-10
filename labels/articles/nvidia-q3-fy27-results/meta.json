@@ -1,0 +1,14 @@
+{
+ "event": "Nvidia reports Q3 fiscal 2027 results (quarter ended 25 Oct 2026)",
+ "event_date": "2026-11-17",
+ "url_a": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+ "outlet_a": "NVIDIA (press release)",
+ "url_b": "https://www.ibtimes.com/nvidia-record-revenue-130-billion-outlook-china-3809889",
+ "outlet_b": "International Business Times",
+ "date_a": "",
+ "date_b": "",
+ "found_by": "assistant web search, 26 Nov 2026; one article pair per event",
+ "text_status": "fetched automatically with ingestion.py; not yet checked or cleaned by the annotator",
+ "pair_id": "nvidia-q3-fy27-results",
+ "saved": "2026-11-26T16:39:04"
+}

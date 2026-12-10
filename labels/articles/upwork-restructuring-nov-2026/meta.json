@@ -1,0 +1,14 @@
+{
+ "event": "Upwork expands its restructuring plan and workforce reduction",
+ "event_date": "2026-11-10",
+ "url_a": "https://business-news-today.com/upwork-is-profitable-yet-plans-to-cut-37-of-its-workforce-what-changed/",
+ "outlet_a": "Business News Today",
+ "url_b": "https://www.theworkersrights.com/upwork-layoffs-2026-37-percent-workforce-cuts/",
+ "outlet_b": "The Workers Rights",
+ "date_a": "",
+ "date_b": "",
+ "found_by": "assistant web search, 26 Nov 2026; one article pair per event",
+ "text_status": "fetched automatically with ingestion.py; not yet checked or cleaned by the annotator",
+ "pair_id": "upwork-restructuring-nov-2026",
+ "saved": "2026-11-26T16:39:04"
+}

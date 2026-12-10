@@ -1,0 +1,10 @@
+{
+ "source": "synthetic",
+ "event": "infosys-q2-fy27-results",
+ "source_side": "b",
+ "source_url": "https://yourstory.com/enterprise-story/2026/10/infosys-q2-net-profit-rises-ai-revenue-jumps-qoq",
+ "seed": 0,
+ "max_edits": 30,
+ "pair_id": "infosys-q2-fy27-results--b",
+ "saved": "2026-12-10T12:16:39"
+}

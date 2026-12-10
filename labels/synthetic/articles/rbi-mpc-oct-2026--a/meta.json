@@ -1,0 +1,10 @@
+{
+ "source": "synthetic",
+ "event": "rbi-mpc-oct-2026",
+ "source_side": "a",
+ "source_url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63839",
+ "seed": 0,
+ "max_edits": 30,
+ "pair_id": "rbi-mpc-oct-2026--a",
+ "saved": "2026-12-10T12:16:39"
+}
