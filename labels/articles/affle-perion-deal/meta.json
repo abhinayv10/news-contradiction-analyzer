@@ -1,0 +1,14 @@
+{
+ "event": "Affle agrees to acquire Perion in an all-cash deal",
+ "event_date": "2026-11-01",
+ "url_a": "https://www.prnewswire.com/il/news-releases/affle-to-acquire-perion-to-scale-its-cpcu-business-across-developed-markets-302925764.html",
+ "outlet_a": "Affle / Perion (press release, PR Newswire)",
+ "url_b": "https://www.adweek.com/dealroom/perion-exits-nasdaq-in-420m-sale-to-indias-affle-as-open-web-squeeze-continues/",
+ "outlet_b": "Adweek",
+ "date_a": "",
+ "date_b": "",
+ "found_by": "assistant web search, 26 Nov 2026; one article pair per event",
+ "text_status": "fetched automatically with ingestion.py; not yet checked or cleaned by the annotator",
+ "pair_id": "affle-perion-deal",
+ "saved": "2026-11-26T16:39:04"
+}

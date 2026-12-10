@@ -5,3 +5,10 @@ __pycache__/
 .venv/
 venv/
 *.pdf
+
+# Labelled data: article texts are copyrighted and stay local; labels, split and URLs are committed
+labels/articles/*/a.txt
+labels/articles/*/b.txt
+.pytest_cache/
+labels/synthetic/articles/*/a.txt
+labels/synthetic/articles/*/b.txt

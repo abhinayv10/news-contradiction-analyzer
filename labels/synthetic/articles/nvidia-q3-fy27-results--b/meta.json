@@ -1,0 +1,10 @@
+{
+ "source": "synthetic",
+ "event": "nvidia-q3-fy27-results",
+ "source_side": "b",
+ "source_url": "https://www.ibtimes.com/nvidia-record-revenue-130-billion-outlook-china-3809889",
+ "seed": 0,
+ "max_edits": 30,
+ "pair_id": "nvidia-q3-fy27-results--b",
+ "saved": "2026-12-10T12:16:39"
+}

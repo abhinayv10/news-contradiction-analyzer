@@ -1,0 +1,14 @@
+{
+ "event": "RBI Monetary Policy Committee decision, 5-7 October 2026",
+ "event_date": "2026-10-07",
+ "url_a": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63839",
+ "outlet_a": "Reserve Bank of India (press release)",
+ "url_b": "https://www.moneylife.in/article/repo-rate-raised-to-550-percentage-by-rbi-amid-challenging-global-uncertainty-inflation/81869.html",
+ "outlet_b": "Moneylife",
+ "date_a": "",
+ "date_b": "",
+ "found_by": "assistant web search, 26 Nov 2026; one article pair per event",
+ "text_status": "fetched automatically with ingestion.py; not yet checked or cleaned by the annotator",
+ "pair_id": "rbi-mpc-oct-2026",
+ "saved": "2026-11-26T16:39:04"
+}

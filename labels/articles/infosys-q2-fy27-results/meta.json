@@ -1,0 +1,14 @@
+{
+ "event": "Infosys reports Q2 FY27 results and cuts FY27 revenue guidance",
+ "event_date": "2026-10-23",
+ "url_a": "https://www.business-standard.com/companies/quarterly-results/infosys-q2-results-net-profit-rises-6-2-to-7-823-cr-revenue-up-10-2-126102300941_1.html",
+ "outlet_a": "Business Standard",
+ "url_b": "https://yourstory.com/enterprise-story/2026/10/infosys-q2-net-profit-rises-ai-revenue-jumps-qoq",
+ "outlet_b": "YourStory",
+ "date_a": "",
+ "date_b": "",
+ "found_by": "assistant web search, 26 Nov 2026; one article pair per event",
+ "text_status": "fetched automatically with ingestion.py; not yet checked or cleaned by the annotator",
+ "pair_id": "infosys-q2-fy27-results",
+ "saved": "2026-11-26T16:39:04"
+}

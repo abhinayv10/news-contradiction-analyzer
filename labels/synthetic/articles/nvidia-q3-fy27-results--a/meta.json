@@ -1,0 +1,10 @@
+{
+ "source": "synthetic",
+ "event": "nvidia-q3-fy27-results",
+ "source_side": "a",
+ "source_url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+ "seed": 0,
+ "max_edits": 30,
+ "pair_id": "nvidia-q3-fy27-results--a",
+ "saved": "2026-12-10T12:16:39"
+}

@@ -1,0 +1,10 @@
+{
+ "source": "synthetic",
+ "event": "infosys-q2-fy27-results",
+ "source_side": "a",
+ "source_url": "https://www.business-standard.com/companies/quarterly-results/infosys-q2-results-net-profit-rises-6-2-to-7-823-cr-revenue-up-10-2-126102300941_1.html",
+ "seed": 0,
+ "max_edits": 30,
+ "pair_id": "infosys-q2-fy27-results--a",
+ "saved": "2026-12-10T12:16:39"
+}

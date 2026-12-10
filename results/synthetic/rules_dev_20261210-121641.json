@@ -1,0 +1,1210 @@
+{
+ "mode": "rules",
+ "split": "dev",
+ "run_at": "2026-12-10T12:16:41",
+ "git_commit": null,
+ "split_file": {
+  "seed": 0,
+  "test_fraction": 0.4,
+  "created": "2026-12-10T12:16:39",
+  "test": [
+   "marvell-lumentum-deal--a",
+   "marvell-lumentum-deal--b",
+   "rbi-mpc-oct-2026--a",
+   "rbi-mpc-oct-2026--b"
+  ],
+  "dev": [
+   "affle-perion-deal--a",
+   "affle-perion-deal--b",
+   "infosys-q2-fy27-results--a",
+   "infosys-q2-fy27-results--b",
+   "nvidia-q3-fy27-results--a",
+   "nvidia-q3-fy27-results--b",
+   "upwork-restructuring-nov-2026--a",
+   "upwork-restructuring-nov-2026--b"
+  ],
+  "unit": "event",
+  "dev_events": [
+   "affle-perion-deal",
+   "infosys-q2-fy27-results",
+   "nvidia-q3-fy27-results",
+   "upwork-restructuring-nov-2026"
+  ],
+  "test_events": [
+   "marvell-lumentum-deal",
+   "rbi-mpc-oct-2026"
+  ]
+ },
+ "config": {
+  "ALIGNMENT_MIN_SCORE": 55.0,
+  "AMOUNT_REL_TOLERANCE": 0.03,
+  "PERCENT_ABS_TOLERANCE": 1.0,
+  "QUOTE_AGREE_THRESHOLD": 90.0,
+  "QUOTE_CONFLICT_THRESHOLD": 60.0,
+  "DEMO_MODE": true
+ },
+ "summary": {
+  "edits": 98,
+  "extraction_recall": 0.903,
+  "alignment_accuracy": 1.0,
+  "label_accuracy_end_to_end": 0.571,
+  "label_accuracy_given_alignment": 0.675,
+  "conflict_end_to_end": {
+   "precision": 0.914,
+   "recall": 0.727,
+   "f1": 0.81,
+   "tp": 32,
+   "fp": 3,
+   "fn": 12
+  },
+  "conflict_given_alignment": {
+   "precision": 0.914,
+   "recall": 0.727,
+   "f1": 0.81,
+   "tp": 32,
+   "fp": 3,
+   "fn": 12
+  },
+  "baseline_any_difference_given_alignment": {
+   "precision": 0.53,
+   "recall": 1.0,
+   "f1": 0.693,
+   "tp": 44,
+   "fp": 39,
+   "fn": 0
+  },
+  "false_conflicts_on_unedited_text": 0,
+  "confusion_gold_to_pred": {
+   "conflict": {
+    "conflict": 32,
+    "agree": 9,
+    "unverifiable": 3
+   },
+   "unverifiable": {
+    "agree": 10,
+    "missed": 8,
+    "unverifiable": 6,
+    "conflict": 1
+   },
+   "agree": {
+    "agree": 18,
+    "missed": 7,
+    "unverifiable": 2,
+    "conflict": 2
+   }
+  },
+  "accuracy_by_edit": {
+   "amount_change": {
+    "n": 21,
+    "accuracy": 0.857
+   },
+   "amount_reformat": {
+    "n": 8,
+    "accuracy": 0.875
+   },
+   "date_change": {
+    "n": 2,
+    "accuracy": 0.5
+   },
+   "date_reformat": {
+    "n": 1,
+    "accuracy": 1.0
+   },
+   "direction_flip": {
+    "n": 2,
+    "accuracy": 0.0
+   },
+   "percent_change": {
+    "n": 15,
+    "accuracy": 0.867
+   },
+   "percent_reformat": {
+    "n": 18,
+    "accuracy": 0.5
+   },
+   "period_change": {
+    "n": 2,
+    "accuracy": 0.0
+   },
+   "quote_change": {
+    "n": 4,
+    "accuracy": 0.0
+   },
+   "vague_figure": {
+    "n": 23,
+    "accuracy": 0.261
+   },
+   "verb_swap": {
+    "n": 2,
+    "accuracy": 0.5
+   }
+  },
+  "llm_calls": 0,
+  "seconds_per_article_pair": 0.023
+ },
+ "per_pair": [
+  {
+   "pair_id": "affle-perion-deal--a",
+   "seconds": 0.02,
+   "llm_calls": 0,
+   "claims_a": 21,
+   "claims_b": 19,
+   "aligned_pairs": 19,
+   "edits": 4,
+   "false_conflicts_on_unedited_text": 0
+  },
+  {
+   "pair_id": "affle-perion-deal--b",
+   "seconds": 0.02,
+   "llm_calls": 0,
+   "claims_a": 28,
+   "claims_b": 23,
+   "aligned_pairs": 23,
+   "edits": 14,
+   "false_conflicts_on_unedited_text": 0
+  },
+  {
+   "pair_id": "infosys-q2-fy27-results--a",
+   "seconds": 0.01,
+   "llm_calls": 0,
+   "claims_a": 12,
+   "claims_b": 16,
+   "aligned_pairs": 12,
+   "edits": 14,
+   "false_conflicts_on_unedited_text": 0
+  },
+  {
+   "pair_id": "infosys-q2-fy27-results--b",
+   "seconds": 0.01,
+   "llm_calls": 0,
+   "claims_a": 13,
+   "claims_b": 13,
+   "aligned_pairs": 13,
+   "edits": 8,
+   "false_conflicts_on_unedited_text": 0
+  },
+  {
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "seconds": 0.07,
+   "llm_calls": 0,
+   "claims_a": 33,
+   "claims_b": 32,
+   "aligned_pairs": 32,
+   "edits": 12,
+   "false_conflicts_on_unedited_text": 0
+  },
+  {
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "seconds": 0.02,
+   "llm_calls": 0,
+   "claims_a": 40,
+   "claims_b": 42,
+   "aligned_pairs": 40,
+   "edits": 16,
+   "false_conflicts_on_unedited_text": 0
+  },
+  {
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "seconds": 0.02,
+   "llm_calls": 0,
+   "claims_a": 39,
+   "claims_b": 33,
+   "aligned_pairs": 33,
+   "edits": 21,
+   "false_conflicts_on_unedited_text": 0
+  },
+  {
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "seconds": 0.01,
+   "llm_calls": 0,
+   "claims_a": 15,
+   "claims_b": 14,
+   "aligned_pairs": 14,
+   "edits": 9,
+   "false_conflicts_on_unedited_text": 0
+  }
+ ],
+ "outcomes": [
+  {
+   "id": "3cb031493ae0",
+   "pair_id": "affle-perion-deal--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "f8a29632eeba",
+   "pair_id": "affle-perion-deal--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "8eb16f3324ee",
+   "pair_id": "affle-perion-deal--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "469a63c5c8c5",
+   "pair_id": "affle-perion-deal--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "10f11a7e84af",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "b307dad6c162",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "acd60f151337",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "verb_swap",
+   "gold": "agree",
+   "extracted_a": false,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "f9a1665a8577",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "2ba4b6ea047e",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "96c41be8ba5f",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "13bea31445f6",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "cfea3f7ef0ff",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "bdc8e023d131",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "7b6c19a5f8f9",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "verb_swap",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "3c294d34ee2a",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "2c026bcd54c8",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "5fb88b4f6953",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "quote_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "dbf5d8e8403b",
+   "pair_id": "affle-perion-deal--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "f98537d605e6",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "4c020955a7b4",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": false,
+   "extracted_b": true,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "e684d3cef0f0",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": false,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "4c07f0f5e25b",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "087dec41e040",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": false,
+   "extracted_b": true,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "5e247fc875b6",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "quote_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "fa35a1dd0333",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "227d0336f687",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "direction_flip",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "667a43176eaa",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": false,
+   "extracted_b": true,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "2281813d09db",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": false,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "ede17743db4b",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "b85eb7f0de1a",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": false,
+   "extracted_b": true,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "5c95985bd052",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "39e2ea59600d",
+   "pair_id": "infosys-q2-fy27-results--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": false,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "c517dbb4e8d2",
+   "pair_id": "infosys-q2-fy27-results--b",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "f3737a81dd59",
+   "pair_id": "infosys-q2-fy27-results--b",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "a220b668242d",
+   "pair_id": "infosys-q2-fy27-results--b",
+   "edit": "quote_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "83eeaf7d351c",
+   "pair_id": "infosys-q2-fy27-results--b",
+   "edit": "period_change",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "bb03f34d8140",
+   "pair_id": "infosys-q2-fy27-results--b",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "2c037b6a08b0",
+   "pair_id": "infosys-q2-fy27-results--b",
+   "edit": "quote_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "40e0c454780a",
+   "pair_id": "infosys-q2-fy27-results--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "725e2a9d9a93",
+   "pair_id": "infosys-q2-fy27-results--b",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "03b70a5361b6",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "68a85cd46ec5",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "e8862e89ffce",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "8fb2c3a68bc8",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "218c6d750713",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "amount_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "4a105c571406",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "e2ea2bee80e5",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "a40d99533785",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "date_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "062a133afe47",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "amount_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "31980842864d",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "37b9381192ba",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "2c67cd83ba7e",
+   "pair_id": "nvidia-q3-fy27-results--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "b9f40a7f7d68",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "dfc08c0e3b38",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "amount_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "9fb77bd4c9ec",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "8dd18ec1ef8d",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "66ce26fcf8b9",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "amount_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "d9bebbff5346",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "709b80e408d2",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "e845d588c536",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "82bd57f971de",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "c7c2a7f8f9a8",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "period_change",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "4bd8ffe316ff",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "89a93b121f18",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "dd9d106be23e",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "direction_flip",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "7e2a1d6566e6",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "413f5d847497",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "bdd4bf281eb8",
+   "pair_id": "nvidia-q3-fy27-results--b",
+   "edit": "amount_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "f054d4216561",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "7ccc785f29f7",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "ef07e6e4921b",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "34bba80cbd6e",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "e7464cbfd1b7",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "amount_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "15d6c52a69f4",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "3f40f7b157fd",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "1d1f14ece2a0",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "a8a711bb083e",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "amount_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "d9e7ab8f87dd",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "42dceb773dd0",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "369c59a22b9a",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "b712eec3774a",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "4f21812be2b2",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": false,
+   "aligned": false,
+   "pred": "missed"
+  },
+  {
+   "id": "11b9a2925d2e",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "a903ab8eb397",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "ba8876f23ce0",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "e37d281eb79f",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "unverifiable"
+  },
+  {
+   "id": "e867ce730583",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "date_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "7cfc8633f7d3",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "percent_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "b92ee0ece462",
+   "pair_id": "upwork-restructuring-nov-2026--a",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "397475a8c123",
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "2070abb78a3d",
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "3c042164e87d",
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "fc27d281d1ac",
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "f31f7b4299c5",
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "edit": "amount_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "4c5e3c34272b",
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "edit": "amount_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "41f715213dd5",
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "edit": "vague_figure",
+   "gold": "unverifiable",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  },
+  {
+   "id": "a1df815f9078",
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "edit": "date_change",
+   "gold": "conflict",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "conflict"
+  },
+  {
+   "id": "95397e422da2",
+   "pair_id": "upwork-restructuring-nov-2026--b",
+   "edit": "percent_reformat",
+   "gold": "agree",
+   "extracted_a": true,
+   "extracted_b": true,
+   "aligned": true,
+   "pred": "agree"
+  }
+ ],
+ "false_conflicts_on_unedited_text": []
+}

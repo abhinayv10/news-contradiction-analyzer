@@ -1,0 +1,10 @@
+{
+ "source": "synthetic",
+ "event": "rbi-mpc-oct-2026",
+ "source_side": "b",
+ "source_url": "https://www.moneylife.in/article/repo-rate-raised-to-550-percentage-by-rbi-amid-challenging-global-uncertainty-inflation/81869.html",
+ "seed": 0,
+ "max_edits": 30,
+ "pair_id": "rbi-mpc-oct-2026--b",
+ "saved": "2026-12-10T12:16:39"
+}

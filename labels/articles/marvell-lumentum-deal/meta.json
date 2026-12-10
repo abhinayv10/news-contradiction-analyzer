@@ -1,0 +1,14 @@
+{
+ "event": "Marvell agrees to acquire Lumentum in an all-stock deal",
+ "event_date": "2026-11-02",
+ "url_a": "https://thenextweb.com/news/marvell-lumentum-acquisition-115bn-all-stock",
+ "outlet_a": "The Next Web",
+ "url_b": "https://www.fierce-network.com/broadband/marvell-buys-lumentum-115b-ai-networking-power-play",
+ "outlet_b": "Fierce Network",
+ "date_a": "",
+ "date_b": "",
+ "found_by": "assistant web search, 26 Nov 2026; one article pair per event",
+ "text_status": "fetched automatically with ingestion.py; not yet checked or cleaned by the annotator",
+ "pair_id": "marvell-lumentum-deal",
+ "saved": "2026-11-26T16:39:04"
+}

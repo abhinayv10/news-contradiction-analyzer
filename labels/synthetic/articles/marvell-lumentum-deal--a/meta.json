@@ -1,0 +1,10 @@
+{
+ "source": "synthetic",
+ "event": "marvell-lumentum-deal",
+ "source_side": "a",
+ "source_url": "https://thenextweb.com/news/marvell-lumentum-acquisition-115bn-all-stock",
+ "seed": 0,
+ "max_edits": 30,
+ "pair_id": "marvell-lumentum-deal--a",
+ "saved": "2026-12-10T12:16:39"
+}
