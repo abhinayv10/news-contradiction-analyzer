@@ -98,9 +98,9 @@ def _split_sentences(text: str) -> list[str]:
 
 
 _PERCENT_RANGE_RE = re.compile(
-    r"(?i)(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*(%|percent)"
+    r"(?i)(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*(%|per\s?cent)"
 )
-_PERCENT_RE = re.compile(r"(?i)(\d+(?:\.\d+)?)\s*(%|percent)")
+_PERCENT_RE = re.compile(r"(?i)(\d+(?:\.\d+)?)\s*(%|per\s?cent)")
 _AMOUNT_UNIT_RE = re.compile(
     r"(?i)(\$?\s*\d[\d,]*(?:\.\d+)?)\s*(billion|million|trillion)\b"
 )

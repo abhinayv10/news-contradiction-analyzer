@@ -43,9 +43,9 @@ class _ParsedMetric:
 
 
 _PERCENT_RANGE_RE = re.compile(
-    r"(?i)(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*(%|percent)"
+    r"(?i)(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*(%|per\s?cent)"
 )
-_PERCENT_RE = re.compile(r"(?i)(\d+(?:\.\d+)?)\s*(%|percent)")
+_PERCENT_RE = re.compile(r"(?i)(\d+(?:\.\d+)?)\s*(%|per\s?cent)")
 _AMOUNT_UNIT_RE = re.compile(
     r"(?i)(\$?\s*\d[\d,]*(?:\.\d+)?)\s*(billion|million|trillion)\b"
 )
@@ -108,7 +108,7 @@ def _parse_number(text: str) -> _ParsedMetric | None:
 def _parse_metric(text: str) -> _ParsedMetric | None:
     s = text or ""
     # Prefer percent if present.
-    if "%" in s or re.search(r"(?i)\bpercent\b", s):
+    if "%" in s or re.search(r"(?i)\bper\s?cent\b", s):
         pm = _parse_percent(s)
         if pm:
             return pm
